@@ -528,6 +528,16 @@
       margin-bottom: 14px;
     }
 
+    .letter-body .inline-script {
+      font-family: "Great Vibes", "Pinyon Script", "Brush Script MT", cursive;
+      font-size: 1.32em;
+      line-height: 1;
+      white-space: nowrap;
+      color: #8c2b42;
+      letter-spacing: 0.5px;
+      margin: 0 2px;
+    }
+
     .letter-sign {
       text-align: right;
       font-family: "Great Vibes", "STXingkai", "华文行楷", "Xingkai SC", "LXGW WenKai Screen", "Zhi Mang Xing", "KaiTi", "楷体", serif;
@@ -1114,7 +1124,17 @@
         );
         margin-bottom: 10px;
       }
-      .letter-sign {
+      .letter-body .inline-script {
+      font-family: "Great Vibes", "Pinyon Script", "Brush Script MT", cursive;
+      font-size: 1.32em;
+      line-height: 1;
+      white-space: nowrap;
+      color: #8c2b42;
+      letter-spacing: 0.5px;
+      margin: 0 2px;
+    }
+
+    .letter-sign {
         font-size: 16.5px;
         margin-bottom: 12px;
       }
@@ -1427,7 +1447,10 @@
         letterSeal.innerHTML = SEAL_SVGS[idx] || SEAL_SVGS[0];
         letterSubtitle.textContent = data.subtitle;
         letterTitle.textContent = data.title;
-        letterBody.textContent = data.body;
+        letterBody.innerHTML = data.body.replace(
+          'Merry Christmas！',
+          '<span class="inline-script">Merry Christmas!</span>'
+        );
         letterSign.textContent = data.sign;
         letterTabs.forEach((tab, i) => tab.classList.toggle('active', i === idx));
         letterModal.classList.add('open');
